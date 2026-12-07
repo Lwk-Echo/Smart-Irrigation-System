@@ -1,6 +1,6 @@
 # Circuit, Pinout & Implementation Guide
 
-This guide aligns with **Section 2.2 (Proposed System)**, **Section 3.2 (Components and Tools)**, and **Section 4.2 (Implementation and Safety)** of [Smart_Irrigation_System_Project_Report_Final.pdf](../Smart_Irrigation_System_Project_Report_Final.pdf).
+This guide aligns with **Section 2.2 (Proposed System)**, **Section 3.2 (Components and Tools)**, and **Section 4.2 (Implementation and Safety)** of [Smart_Irrigation_System_Project_Report_With_QR.pdf](../Smart_Irrigation_System_Project_Report_With_QR.pdf).
 
 ## 1. System Architecture Flow
 

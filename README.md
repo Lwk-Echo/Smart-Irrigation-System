@@ -44,8 +44,7 @@ The **Smart Irrigation System** proposes an automated plant-watering approach dr
 
 ```text
 Smart-Irrigation-System/
-├── Smart_Irrigation_System_Project_Report_Final.pdf    # Original 21-page project report
-├── Smart_Irrigation_System_Project_Report_With_QR.pdf  # Complete report with GitHub QR page appended (p. 22)
+├── Smart_Irrigation_System_Project_Report_With_QR.pdf  # Complete 22-page report with GitHub QR page (p. 22)
 ├── src/
 │   ├── arduino/smart_irrigation_arduino/
 │   │   └── smart_irrigation_arduino.ino                # Arduino Uno/Nano soil-moisture feedback controller
