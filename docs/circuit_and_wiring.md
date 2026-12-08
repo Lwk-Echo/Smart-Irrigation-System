@@ -1,13 +1,15 @@
 # Circuit, Pinout & Implementation Guide
 
-This guide aligns with **Section 2.2 (Proposed System)**, **Section 3.2 (Components and Tools)**, and **Section 4.2 (Implementation and Safety)** of [Smart_Irrigation_System_Project_Report_With_QR.pdf](../Smart_Irrigation_System_Project_Report_With_QR.pdf).
+This guide aligns with **Section 2.2 (Proposed System)**, **Section 3.2 (Components and Tools)**, and **Section 4.2 (Implementation and Safety)** of [Smart_Irrigation_System_Project_Report.pdf](../Smart_Irrigation_System_Project_Report.pdf).
+
+- **Software / App Used:** **Arduino IDE**
 
 ## 1. System Architecture Flow
 
 ```text
   +----------------------+        +------------------------------+
   | Soil-Moisture Sensor | -----> | Microcontroller              |
-  | (in plant root zone) | Analog | (Arduino Uno/Nano or ESP32)  |
+  | (in plant root zone) | Analog | (Arduino / ESP32)            |
   +----------------------+        +------------------------------+
              ^                       |                        |
              |                       | Compare reading        | (Optional)
@@ -23,8 +25,8 @@ This guide aligns with **Section 2.2 (Proposed System)**, **Section 3.2 (Compone
 
 | Component | Purpose |
 | :--- | :--- |
-| **Soil-moisture sensor** | Measures a signal associated with soil moisture near the plant root zone (capacitive sensor recommended for corrosion resistance). |
-| **Arduino or ESP32 microcontroller** | Reads sensor ADC values, compares with calibrated thresholds, and controls the output. |
+| **Soil-moisture sensor** | Measures a signal associated with soil moisture near the plant root zone. |
+| **Arduino or ESP32 microcontroller** | Reads sensor ADC values, compares with thresholds, and controls the output. |
 | **Relay module / driver circuit** | Allows the low-current GPIO pin to switch the pump or valve safely. |
 | **Low-voltage water pump or solenoid valve** | Delivers or stops water flow (e.g., 5V–12V DC submersible mini pump). |
 | **Power supply** | Separate/suitably rated supply for microcontroller and pump/valve. |
@@ -32,19 +34,26 @@ This guide aligns with **Section 2.2 (Proposed System)**, **Section 3.2 (Compone
 
 ## 3. Pin Connections
 
-### Option A: Arduino Uno / Nano (`src/arduino/smart_irrigation_arduino`)
+### Option A: Group Prototype Code (`src/arduino/smart_irrigation_prototype` — Arduino IDE)
 
 | Module Pin | Arduino Pin | Notes |
 | :--- | :--- | :--- |
-| Soil Sensor `VCC` | `5V` | Use `5V` (or `3.3V` if sensor specifies) |
+| Soil Sensor `VCC` | `5V` | Power for moisture sensor module |
 | Soil Sensor `GND` | `GND` | Common ground |
-| Soil Sensor `AO` | `A0` | Analog moisture reading (`0–1023`) |
+| Soil Sensor `AO` | `A3` | `sensorPin = A3` (`water = analogRead(sensorPin)`) |
 | Relay `VCC` | `5V` | Relay coil power |
 | Relay `GND` | `GND` | Common ground |
+| Relay `IN` | `D6` | `relayPin = 6` (Active-LOW: `LOW` = Pump ON when `water < 550`, `HIGH` = Pump OFF) |
+
+### Option B: Extended Arduino Sketch (`src/arduino/smart_irrigation_arduino`)
+
+| Module Pin | Arduino Pin | Notes |
+| :--- | :--- | :--- |
+| Soil Sensor `AO` | `A0` | Averaged analog moisture reading (`0–1023`) |
 | Relay `IN` | `D7` | Control signal (`RELAY_ACTIVE_LOW = true` by default) |
 | Alert LED (`+`) | `D8` | Optional via `220 Ω` resistor (`-` to `GND`) |
 
-### Option B: ESP32 DevKit (`src/esp32/smart_irrigation_esp32`)
+### Option C: ESP32 DevKit (`src/esp32/smart_irrigation_esp32`)
 
 | Module Pin | ESP32 Pin | Notes |
 | :--- | :--- | :--- |
